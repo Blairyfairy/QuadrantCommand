@@ -8,3 +8,5 @@ Create a repository named `QuadrantCommand` under `Blairyfairy`, upload the cont
 25 editorial opportunity assessments, not live market data or official Gartner research. Public reference URLs provide background, not numerical validation. Edit the `data` array in index.html to update scores. No personal information beyond the public-facing professional name and portfolio is included. No login is necessary or implemented. CSV export is local.
 
 Original Klingon-inspired parody dialogue and original emblem. No official franchise or Gartner affiliation.
+
+Alien Blue edition: cinematic cyan and steel-blue palette; includes floating YouTube player and all local branding assets.
