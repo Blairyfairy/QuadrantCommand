@@ -6,4 +6,297 @@
 body{background: url('assets/stars.svg') center top/1600px 900px repeat,radial-gradient(ellipse at 82% 10%,#49318b66,transparent 38%),radial-gradient(ellipse at 8% 35%,#07598555,transparent 45%),#050817;background-attachment:fixed}.hero{isolation:isolate}.hero:after{width:65%;background:repeating-radial-gradient(circle at 70% 48%,transparent 0 45px,#7bdcff22 46px 47px),radial-gradient(ellipse at 70% 48%,#7360d744,transparent 60%);mask-image:linear-gradient(90deg,transparent,#000)}h1 em{background:linear-gradient(100deg,#d7faff 0%,#67e8ff 35%,#a58bff 85%);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}.panel{border-radius:12px;background:linear-gradient(145deg,#172443ee,#0a1026f5);box-shadow:0 18px 60px #0006,inset 0 1px #a5f3ff15}.dispatch{background:linear-gradient(100deg,#132e48dd,#211b46aa);border-image:linear-gradient(#64e8ff,#a98bff) 1}.chart{border-radius:8px}.metric{text-shadow:0 0 24px #64e8ff35}header img{filter:drop-shadow(0 0 12px #64e8ff55)}button:hover{box-shadow:0 0 15px #64e8ff22}@media print{body{background:white}.panel{background:white;box-shadow:none}}
 </style></head><body><header><img src="assets/mark.svg" alt="Quadrant Command logo"><div><strong>Quadrant Command</strong><br><small>HOUSE OF PAGE / STRATEGIC INTELLIGENCE</small></div><a href="https://blairyfairy.github.io/BlairPage/">Portfolio ↗</a></header><main><section class="hero"><div class="eyebrow">KLINGON HIGH COUNCIL / STRATEGIC INTELLIGENCE DIVISION</div><h1>GET OUT OF<br><em>OUR QUADRANT.</em></h1><p class="muted">An independent decision atlas for cloud engineering, applied AI, product leadership and luxury technology. Compare opportunities by execution readiness and strategic upside — not vendor hype.</p><div class="dispatch"><strong>INCOMING TRANSMISSION / KLINGON STRATEGY OFFICER</strong><q>Get out of our quadrant! You have neither the ability to execute nor the completeness of vision. Return when your roadmap has honor. Qapla’!</q><small>Original fictional parody dialogue · not a Star Trek quotation</small></div><div class="sector">SECTOR 01 / 25 OPPORTUNITIES / ZERO API KEYS</div></section><div class="grid"><div class="panel"><div class="eyebrow">OPPORTUNITIES</div><div class="metric" id="count">—</div><small>Across six strategic domains</small></div><div class="panel"><div class="eyebrow">TOP CURRENT FIT</div><div class="metric" id="top" style="font-size:23px">—</div><small>Weighted personal assessment</small></div><div class="panel"><div class="eyebrow">DATA ACCESS</div><div class="metric">0 keys</div><small>Local dataset · public reference links</small></div></div><div class="layout"><section class="panel"><h2>Territorial intelligence matrix</h2><div class="controls"><select id="domain" aria-label="Domain"><option>All domains</option></select><input id="search" placeholder="Filter opportunities" aria-label="Filter opportunities"><button id="reset">Reset</button><button id="export">Export CSV</button></div><div class="chart"><canvas id="plot" aria-label="Scatter chart of strategic upside and execution readiness" role="img"></canvas></div><small id="status" role="status">Select a point or ranked opportunity to inspect its rationale.</small></section><aside><section class="panel"><div class="eyebrow">DECISION ENGINE</div><label for="weight">Execution priority: <b id="weightText">60%</b></label><input id="weight" type="range" min="0" max="100" value="60"><small>Remaining weight goes to strategic upside.</small><h2 style="margin-top:18px">Highest weighted fit</h2><div id="ranking"></div></section><section class="panel" aria-live="polite"><div class="tag" id="detailDomain">Opportunity profile</div><h2 id="detailTitle">Select an opportunity</h2><p id="detailText"></p><p id="detailAction"></p><a id="detailSource" target="_blank" rel="noopener">Public reference ↗</a></section></aside></div><section class="panel"><h2>Decision inventory</h2><div class="tablewrap"><table><thead><tr><th>Opportunity</th><th>Domain</th><th>Readiness</th><th>Upside</th><th>Weighted fit</th><th>Quadrant</th></tr></thead><tbody id="rows"></tbody></table></div></section><section class="panel"><h2>Methodology & evidence boundaries</h2><p>Readiness estimates personal skill transfer, implementation feasibility and time to useful output. Upside estimates long-term career leverage, differentiation and portfolio value. Scores are editorial judgments on a 0–100 scale, not measured market share, salary forecasts, live vacancies or official Gartner ratings. The midpoint is 50 on both axes. Public references explain the technologies or credentials, not the assigned scores. Reassess scores as circumstances change.</p><p>Priority score = readiness × execution weight + upside × remaining weight. This is a personal opportunity map, not a comparison of vendors in one market. No affiliation with Gartner or Star Trek rights holders; no official Gartner research reproduced. Klingon-themed dialogue is original parody.</p></section></main><footer>Quadrant Command · Independent personal research interface · No tracking, accounts or API keys. Chart.js loads from a public CDN; the inventory remains usable without it.</footer><script>
 const data=[{"domain": "Cloud infrastructure", "name": "AWS solutions architecture", "y": 91, "x": 94, "why": "Build on existing AWS and systems experience.", "action": "Publish a resilient architecture with cost and recovery tradeoffs.", "url": "https://aws.amazon.com/architecture/"}, {"domain": "Cloud infrastructure", "name": "Linux / managed hosting L3", "y": 96, "x": 78, "why": "Direct transfer of server troubleshooting experience.", "action": "Show incident analysis and automation runbooks.", "url": "https://www.kernel.org/"}, {"domain": "Cloud infrastructure", "name": "SRE / platform engineering", "y": 83, "x": 92, "why": "Strong infrastructure overlap; reliability engineering adds leverage.", "action": "Demonstrate SLOs and error budgets.", "url": "https://sre.google/"}, {"domain": "Cloud infrastructure", "name": "Kubernetes / EKS", "y": 76, "x": 89, "why": "Useful cloud specialization with a learning curve.", "action": "Deploy a monitored workload with rollback.", "url": "https://docs.aws.amazon.com/eks/"}, {"domain": "Cloud infrastructure", "name": "Ansible network automation", "y": 86, "x": 81, "why": "Practical automation across systems and network operations.", "action": "Publish idempotent playbooks with tests.", "url": "https://docs.ansible.com/"}, {"domain": "Applied AI", "name": "RAG / knowledge systems", "y": 84, "x": 94, "why": "Connects AI study with operational documentation.", "action": "Evaluate retrieval quality and grounded answers.", "url": "https://docs.aws.amazon.com/bedrock/"}, {"domain": "Applied AI", "name": "Agentic AI workflows", "y": 77, "x": 95, "why": "High portfolio differentiation; evaluation and safety matter.", "action": "Build a bounded agent with tool tests.", "url": "https://www.nist.gov/itl/ai-risk-management-framework"}, {"domain": "Applied AI", "name": "MLOps / model evaluation", "y": 66, "x": 91, "why": "Bridges infrastructure and AI engineering.", "action": "Track experiments and model quality.", "url": "https://mlflow.org/"}, {"domain": "Applied AI", "name": "Training foundation models", "y": 32, "x": 72, "why": "High compute and research barriers relative to near-term goals.", "action": "Use small reproducible experiments first.", "url": "https://huggingface.co/learn"}, {"domain": "Applied AI", "name": "AI governance", "y": 71, "x": 86, "why": "Complements business and technical education.", "action": "Publish an AI risk register and controls.", "url": "https://www.nist.gov/itl/ai-risk-management-framework"}, {"domain": "Career", "name": "Technical account manager", "y": 90, "x": 87, "why": "Combines enterprise support and customer communication.", "action": "Prepare customer escalation and architecture stories.", "url": "https://aws.amazon.com/premiumsupport/"}, {"domain": "Career", "name": "Solutions engineer", "y": 87, "x": 91, "why": "Combines technical sales and infrastructure knowledge.", "action": "Create a discovery-to-demo case study.", "url": "https://www.bls.gov/ooh/"}, {"domain": "Career", "name": "AI product manager", "y": 74, "x": 93, "why": "Connects business education and AI product work.", "action": "Show validated product decisions and metrics.", "url": "https://www.producttalk.org/"}, {"domain": "Career", "name": "Data center operations", "y": 88, "x": 69, "why": "Strong hardware and systems fit; often location-bound.", "action": "Target relevant local openings and compare schedules.", "url": "https://www.bls.gov/ooh/"}, {"domain": "Credentials", "name": "AWS CloudOps Engineer Associate", "y": 85, "x": 83, "why": "Relevant to operational cloud roles.", "action": "Review exam domains and practice weak areas.", "url": "https://aws.amazon.com/certification/"}, {"domain": "Credentials", "name": "AWS Solutions Architect Professional", "y": 69, "x": 91, "why": "Advanced architecture signal with substantial preparation.", "action": "Build scenario-based architecture practice.", "url": "https://aws.amazon.com/certification/"}, {"domain": "Credentials", "name": "AWS Developer Associate", "y": 78, "x": 79, "why": "Useful for application deployment and automation.", "action": "Practice CI/CD and serverless patterns.", "url": "https://aws.amazon.com/certification/"}, {"domain": "Credentials", "name": "Graduate AI / IT study", "y": 64, "x": 88, "why": "Long-term educational value; balance with employment needs.", "action": "Prioritize assessed projects and verified credentials.", "url": "https://www.udacity.com/"}, {"domain": "Luxury technology", "name": "MaisonProof authentication workflow", "y": 73, "x": 90, "why": "Distinctive luxury and AI product portfolio concept.", "action": "Validate accuracy, human review and unit economics.", "url": "https://blairyfairy.github.io/MaisonProof-Pilot-Light/"}, {"domain": "Luxury technology", "name": "Luxury retail operations", "y": 82, "x": 66, "why": "Business and retail knowledge transfers to operations.", "action": "Show inventory and client experience improvements.", "url": "https://www.lvmh.com/"}, {"domain": "Luxury technology", "name": "Digital product passports", "y": 48, "x": 85, "why": "Potential traceability application; adoption dependencies remain.", "action": "Prototype provenance with verifiable records.", "url": "https://commission.europa.eu/"}, {"domain": "Product & business", "name": "Product analytics / experimentation", "y": 85, "x": 88, "why": "Combines analytics, product and business skills.", "action": "Build a KPI tree and experiment plan.", "url": "https://www.tableau.com/learn"}, {"domain": "Product & business", "name": "FinOps / cloud economics", "y": 83, "x": 89, "why": "Strong bridge between cloud and business administration.", "action": "Model cost allocation and optimization.", "url": "https://www.finops.org/"}, {"domain": "Product & business", "name": "Generic consumer chatbot", "y": 58, "x": 43, "why": "Easy to prototype but weak differentiation without a niche.", "action": "Require a validated customer problem first.", "url": "https://www.nist.gov/itl/ai-risk-management-framework"}, {"domain": "Product & business", "name": "Speculative metaverse retail", "y": 29, "x": 38, "why": "Uncertain demand and higher implementation burden.", "action": "Defer until clear customer evidence exists.", "url": "https://www.bls.gov/ooh/"}];
-const $=id=>document.getElementById(id);const colors=['#a5f3ff','#c5a6ff','#f6ce88','#70dfb5','#f6a1e9','#b6c6ff'];const domains=[...new Set(data.map(d=>d.domain))];domains.forEach(d=>$('domain').add(new Option(d,d)));let chart;let visible=[];const score=d=>Math.round(d.y*Number($('weight').value)/100+d.x*(1-Number($('weight').value)/100));const quadrant=d=>d.y>=50?(d.x>=50?'Leaders':'Challengers'):(d.x>=50?'Visionaries':'Niche opportunities');function detail(d){$('detailDomain').textContent=d.domain+' / '+quadrant(d);$('detailTitle').textContent=d.name;$('detailText').textContent=d.why+' Readiness '+d.y+' · Upside '+d.x+'.';$('detailAction').textContent='Recommended maneuver: '+d.action;$('detailSource').href=d.url;}const background={id:'quadrants',beforeDraw(c){const {ctx,chartArea:a,scales:s}=c;if(!a)return;const x=s.x.getPixelForValue(50),y=s.y.getPixelForValue(50);ctx.save();[[a.left,a.top,x-a.left,y-a.top,'#7fa8ff0c','CHALLENGERS'],[x,a.top,a.right-x,y-a.top,'#64e8ff1c','LEADERS'],[a.left,y,x-a.left,a.bottom-y,'#f6ce8809','NICHE'],[x,y,a.right-x,a.bottom-y,'#c5a6ff10','VISIONARIES']].forEach(([l,t,w,h,col,label])=>{ctx.fillStyle=col;ctx.fillRect(l,t,w,h);ctx.fillStyle='#aabbdc';ctx.font='10px system-ui';ctx.fillText(label,l+8,t+16)});ctx.strokeStyle='#829be8';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(x,a.top);ctx.lineTo(x,a.bottom);ctx.moveTo(a.left,y);ctx.lineTo(a.right,y);ctx.stroke();ctx.restore()}};function render(){visible=data.filter(d=>($('domain').value==='All domains'||d.domain===$('domain').value)&&(d.name+' '+d.domain).toLowerCase().includes($('search').value.toLowerCase())).sort((a,b)=>score(b)-score(a));$('count').textContent=visible.length;$('top').textContent=visible[0]?.name||'No matches';$('weightText').textContent=$('weight').value+'%';$('ranking').replaceChildren();visible.slice(0,6).forEach(d=>{const b=document.createElement('button');b.className='rank';const n=document.createElement('span'),s=document.createElement('span');n.textContent=d.name;s.textContent=score(d);b.append(n,s);b.onclick=()=>detail(d);$('ranking').append(b)});$('rows').replaceChildren();visible.forEach(d=>{const tr=document.createElement('tr');[d.name,d.domain,d.y,d.x,score(d),quadrant(d)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});$('rows').append(tr)});if(window.Chart){const datasets=domains.map((domain,i)=>({label:domain,data:visible.filter(d=>d.domain===domain),backgroundColor:colors[i],pointRadius:7,pointHoverRadius:11}));if(chart){chart.data.datasets=datasets;chart.update()}else{chart=new Chart($('plot'),{type:'scatter',data:{datasets},plugins:[background],options:{responsive:true,maintainAspectRatio:false,scales:{x:{min:0,max:100,title:{display:true,text:'Strategic upside',color:'#a5f3ff'},ticks:{color:'#aabbdc'},grid:{color:'#34466d66'}},y:{min:0,max:100,title:{display:true,text:'Execution readiness',color:'#a5f3ff'},ticks:{color:'#aabbdc'},grid:{color:'#34466d66'}}},plugins:{legend:{labels:{color:'#c5d6e5',usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>c.raw.name+' · '+c.raw.y+' / '+c.raw.x}}},onClick:(e,els)=>{if(els.length)detail(chart.data.datasets[els[0].datasetIndex].data[els[0].index])}}})}}else{$('status').textContent='Chart library unavailable. Rankings and inventory remain functional.'}if(visible.length)detail(visible[0]);else{$('detailTitle').textContent='No matches';$('detailText').textContent='';$('detailAction').textContent='';$('detailSource').removeAttribute('href')}}window.addEventListener('DOMContentLoaded',()=>{['domain','search','weight'].forEach(id=>$(id).addEventListener('input',render));$('reset').onclick=()=>{$('domain').value='All domains';$('search').value='';$('weight').value=60;render()};$('export').onclick=()=>{const csv=[['Opportunity','Domain','Readiness','Upside','Fit'],...visible.map(d=>[d.name,d.domain,d.y,d.x,score(d)])].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='quadrant-command.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};render()});</script></body></html>
+const $=id=>document.getElementById(id);const colors=['#a5f3ff','#c5a6ff','#f6ce88','#70dfb5','#f6a1e9','#b6c6ff'];const domains=[...new Set(data.map(d=>d.domain))];domains.forEach(d=>$('domain').add(new Option(d,d)));let chart;let visible=[];const score=d=>Math.round(d.y*Number($('weight').value)/100+d.x*(1-Number($('weight').value)/100));const quadrant=d=>d.y>=50?(d.x>=50?'Leaders':'Challengers'):(d.x>=50?'Visionaries':'Niche opportunities');function detail(d){$('detailDomain').textContent=d.domain+' / '+quadrant(d);$('detailTitle').textContent=d.name;$('detailText').textContent=d.why+' Readiness '+d.y+' · Upside '+d.x+'.';$('detailAction').textContent='Recommended maneuver: '+d.action;$('detailSource').href=d.url;}const background={id:'quadrants',beforeDraw(c){const {ctx,chartArea:a,scales:s}=c;if(!a)return;const x=s.x.getPixelForValue(50),y=s.y.getPixelForValue(50);ctx.save();[[a.left,a.top,x-a.left,y-a.top,'#7fa8ff0c','CHALLENGERS'],[x,a.top,a.right-x,y-a.top,'#64e8ff1c','LEADERS'],[a.left,y,x-a.left,a.bottom-y,'#f6ce8809','NICHE'],[x,y,a.right-x,a.bottom-y,'#c5a6ff10','VISIONARIES']].forEach(([l,t,w,h,col,label])=>{ctx.fillStyle=col;ctx.fillRect(l,t,w,h);ctx.fillStyle='#aabbdc';ctx.font='10px system-ui';ctx.fillText(label,l+8,t+16)});ctx.strokeStyle='#829be8';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(x,a.top);ctx.lineTo(x,a.bottom);ctx.moveTo(a.left,y);ctx.lineTo(a.right,y);ctx.stroke();ctx.restore()}};function render(){visible=data.filter(d=>($('domain').value==='All domains'||d.domain===$('domain').value)&&(d.name+' '+d.domain).toLowerCase().includes($('search').value.toLowerCase())).sort((a,b)=>score(b)-score(a));$('count').textContent=visible.length;$('top').textContent=visible[0]?.name||'No matches';$('weightText').textContent=$('weight').value+'%';$('ranking').replaceChildren();visible.slice(0,6).forEach(d=>{const b=document.createElement('button');b.className='rank';const n=document.createElement('span'),s=document.createElement('span');n.textContent=d.name;s.textContent=score(d);b.append(n,s);b.onclick=()=>detail(d);$('ranking').append(b)});$('rows').replaceChildren();visible.forEach(d=>{const tr=document.createElement('tr');[d.name,d.domain,d.y,d.x,score(d),quadrant(d)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});$('rows').append(tr)});if(window.Chart){const datasets=domains.map((domain,i)=>({label:domain,data:visible.filter(d=>d.domain===domain),backgroundColor:colors[i],pointRadius:7,pointHoverRadius:11}));if(chart){chart.data.datasets=datasets;chart.update()}else{chart=new Chart($('plot'),{type:'scatter',data:{datasets},plugins:[background],options:{responsive:true,maintainAspectRatio:false,scales:{x:{min:0,max:100,title:{display:true,text:'Strategic upside',color:'#a5f3ff'},ticks:{color:'#aabbdc'},grid:{color:'#34466d66'}},y:{min:0,max:100,title:{display:true,text:'Execution readiness',color:'#a5f3ff'},ticks:{color:'#aabbdc'},grid:{color:'#34466d66'}}},plugins:{legend:{labels:{color:'#c5d6e5',usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>c.raw.name+' · '+c.raw.y+' / '+c.raw.x}}},onClick:(e,els)=>{if(els.length)detail(chart.data.datasets[els[0].datasetIndex].data[els[0].index])}}})}}else{$('status').textContent='Chart library unavailable. Rankings and inventory remain functional.'}if(visible.length)detail(visible[0]);else{$('detailTitle').textContent='No matches';$('detailText').textContent='';$('detailAction').textContent='';$('detailSource').removeAttribute('href')}}window.addEventListener('DOMContentLoaded',()=>{['domain','search','weight'].forEach(id=>$(id).addEventListener('input',render));$('reset').onclick=()=>{$('domain').value='All domains';$('search').value='';$('weight').value=60;render()};$('export').onclick=()=>{const csv=[['Opportunity','Domain','Readiness','Upside','Fit'],...visible.map(d=>[d.name,d.domain,d.y,d.x,score(d)])].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='quadrant-command.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};render()});</script>
+<script>
+/* ==========================================
+   REPLACEMENT — LEFT SIDE FLOATING PLAYER
+   video: QI6Fkt-HRAM
+   starts CLOSED / no autoplay until button click
+   button cycle:
+   ▶ open muted + play
+   🔊 unmute + play
+   🔇 mute + play
+   ✕ close completely / iframe removed
+   ========================================== */
+(function () {
+  const VIDEO_ID = 'QI6Fkt-HRAM';
+  const MOBILE_BP = 900;
+
+  const PLAYER_ID = 'left-floating-player-2';
+  const BUTTON_ID = 'left-floating-button-2';
+  const FRAME_ID = 'left-floating-frame-2';
+  const STYLE_ID = 'left-floating-player-style-2';
+
+  function buildSrc(muted) {
+    return (
+      'https://www.youtube.com/embed/' + VIDEO_ID +
+      '?autoplay=1' +
+      '&mute=' + (muted ? '1' : '0') +
+      '&controls=1' +
+      '&loop=1' +
+      '&playlist=' + VIDEO_ID +
+      '&playsinline=1'
+    );
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function removeOld() {
+    document.getElementById(PLAYER_ID)?.remove();
+    document.getElementById(BUTTON_ID)?.remove();
+    document.getElementById(STYLE_ID)?.remove();
+  }
+
+  function injectStyle() {
+    const style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent = `
+      #${PLAYER_ID} {
+        position: fixed !important;
+        left: 20px !important;
+        bottom: 70px !important;
+        width: 260px !important;
+        height: 150px !important;
+        z-index: 10000 !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.6) !important;
+        background: #000 !important;
+        touch-action: none !important;
+        display: none !important;
+      }
+
+      #${BUTTON_ID} {
+        position: fixed !important;
+        left: 20px !important;
+        bottom: 20px !important;
+        width: 52px !important;
+        height: 52px !important;
+        z-index: 10001 !important;
+        border-radius: 50% !important;
+        border: 1px solid rgba(240,239,244,0.35) !important;
+        background: rgba(58,62,59,0.72) !important;
+        color: #fff !important;
+        cursor: pointer !important;
+        font-size: 1.15rem !important;
+        font-weight: 700 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.45) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+      }
+
+      @media (max-width: 900px) {
+        #${PLAYER_ID} {
+          width: min(260px, calc(100vw - 24px)) !important;
+          max-width: calc(100vw - 24px) !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function create() {
+    removeOld();
+    injectStyle();
+
+    const player = document.createElement('div');
+    player.id = PLAYER_ID;
+
+    const button = document.createElement('button');
+    button.id = BUTTON_ID;
+    button.type = 'button';
+
+    let phase = 'closed';
+    let dragging = false;
+    let startX = 0, startY = 0, originLeft = 0, originTop = 0;
+
+    function updateButtonVisual() {
+      if (phase === 'closed') {
+        button.textContent = '▶';
+        button.setAttribute('aria-label', 'Open and play video');
+        button.setAttribute('title', 'Open and play video');
+      }
+
+      if (phase === 'muted') {
+        button.textContent = '🔊';
+        button.setAttribute('aria-label', 'Unmute video');
+        button.setAttribute('title', 'Unmute video');
+      }
+
+      if (phase === 'unmuted') {
+        button.textContent = '🔇';
+        button.setAttribute('aria-label', 'Mute video');
+        button.setAttribute('title', 'Mute video');
+      }
+
+      if (phase === 'muted-ready-close') {
+        button.textContent = '✕';
+        button.setAttribute('aria-label', 'Close video');
+        button.setAttribute('title', 'Close video');
+      }
+    }
+
+    function renderIframe(muted) {
+      player.innerHTML = `
+        <iframe
+          id="${FRAME_ID}"
+          width="100%"
+          height="100%"
+          src="${buildSrc(muted)}"
+          frameborder="0"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      `;
+    }
+
+    function openMuted() {
+      phase = 'muted';
+      player.style.setProperty('display', 'block', 'important');
+      /* Prefer CSS bottom band on open if top was never set usefully. */
+      if (!player.style.top || player.style.top === 'auto') {
+        player.style.left = '20px';
+        player.style.bottom = '70px';
+        player.style.top = 'auto';
+      }
+      renderIframe(true);
+      updateButtonVisual();
+      const rect = player.getBoundingClientRect();
+      placeButton(rect.left, rect.top);
+    }
+
+    function unmute() {
+      phase = 'unmuted';
+      player.style.setProperty('display', 'block', 'important');
+      renderIframe(false);
+      updateButtonVisual();
+    }
+
+    function muteReadyClose() {
+      phase = 'muted-ready-close';
+      player.style.setProperty('display', 'block', 'important');
+      renderIframe(true);
+      updateButtonVisual();
+    }
+
+    function closeCompletely() {
+      phase = 'closed';
+      player.innerHTML = '';
+      player.style.setProperty('display', 'none', 'important');
+      updateButtonVisual();
+      /* Pin control to bottom-left corner of the viewport. */
+      button.style.left = '20px';
+      button.style.right = 'auto';
+      button.style.bottom = '20px';
+      button.style.top = 'auto';
+    }
+
+    function placeButton(left, top) {
+      /* Closed state: always true bottom-left corner (matches chevron bottom band). */
+      if (phase === 'closed') {
+        button.style.left = '20px';
+        button.style.right = 'auto';
+        button.style.bottom = '20px';
+        button.style.top = 'auto';
+        return;
+      }
+      const rect = player.getBoundingClientRect();
+      button.style.left = left + 'px';
+      button.style.top = (top + rect.height + 8) + 'px';
+      button.style.bottom = 'auto';
+    }
+
+    button.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (phase === 'closed') {
+        openMuted();
+        return;
+      }
+
+      if (phase === 'muted') {
+        unmute();
+        return;
+      }
+
+      if (phase === 'unmuted') {
+        muteReadyClose();
+        return;
+      }
+
+      if (phase === 'muted-ready-close') {
+        closeCompletely();
+        return;
+      }
+    });
+
+    function startDrag(x, y) {
+      if (window.innerWidth > MOBILE_BP || phase === 'closed') return;
+      const rect = player.getBoundingClientRect();
+      dragging = true;
+      startX = x;
+      startY = y;
+      originLeft = rect.left;
+      originTop = rect.top;
+    }
+
+    function moveDrag(x, y) {
+      if (!dragging) return;
+
+      const rect = player.getBoundingClientRect();
+      const nextLeft = clamp(originLeft + (x - startX), 8, window.innerWidth - rect.width - 8);
+      const nextTop = clamp(originTop + (y - startY), 8, window.innerHeight - rect.height - 56);
+
+      player.style.left = nextLeft + 'px';
+      player.style.top = nextTop + 'px';
+      player.style.bottom = 'auto';
+
+      placeButton(nextLeft, nextTop);
+    }
+
+    function endDrag() {
+      dragging = false;
+    }
+
+    player.addEventListener('touchstart', e => startDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    player.addEventListener('touchmove', e => moveDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    player.addEventListener('touchend', endDrag);
+    player.addEventListener('touchcancel', endDrag);
+
+    player.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+    window.addEventListener('mouseup', endDrag);
+
+    document.body.appendChild(player);
+    document.body.appendChild(button);
+
+    if (window.innerWidth <= MOBILE_BP) {
+      /* Park closed player off the default band; button is pinned bottom-left. */
+      const left = 12;
+      const top = Math.max(8, window.innerHeight - 220);
+      player.style.left = left + 'px';
+      player.style.top = top + 'px';
+      player.style.bottom = 'auto';
+    }
+
+    closeCompletely();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', create);
+  } else {
+    create();
+  }
+})();
+</script>
+<style id="quadrant-profile-player-corner">
+html body #left-floating-button-2 { top:auto !important; right:auto !important; box-sizing:border-box !important; padding:0 !important; }
+@media (max-width:900px) { html body #left-floating-button-2 { left:max(16px, env(safe-area-inset-left, 0px)) !important; bottom:max(16px, env(safe-area-inset-bottom, 0px)) !important; } }
+</style>
+</body></html>
